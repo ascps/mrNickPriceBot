@@ -1,0 +1,24 @@
+{
+  // путь до виртуального окружения (VS Code сам найдёт python.exe / python)
+  "python.defaultInterpreterPath": ".venv",
+
+  // добавляем src как внутренний модуль проекта
+  "python.analysis.extraPaths": ["src"],
+  "python.autoComplete.extraPaths": ["src"],
+
+  // отключаем ложные ошибки Pylance про "не найден импорт"
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportMissingImports": "none"
+  },
+
+  // автоформатирование и сортировка импортов при сохранении
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit"
+  },
+
+  // включаем встроенный Ruff (новая версия)
+  "python.linting.enabled": true,
+  "python.linting.ruffEnabled": true,
+  "python.linting.ruffArgs": ["--fix"]
+}
